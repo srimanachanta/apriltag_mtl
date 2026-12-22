@@ -33,12 +33,6 @@ struct Image {
   image_u8_t view;
 };
 
-inline void copy(const Image& from, image_u8_t& to) {
-  for (int y = 0; y < from.height; y++) {
-    std::memcpy(to.buf + size_t(y) * to.stride, from.pixels.data() + size_t(y) * from.width, from.width);
-  }
-}
-
 // The photographs that ship with upstream's tests.
 inline std::vector<Image> photos(const std::string& directory) {
   std::vector<Image> out;
@@ -87,7 +81,7 @@ inline void box_blur(Image& image) {
 
 struct Tag {
   int id;
-  // Corners of the border in frame pixels, anticlockwise on screen.
+  // Corners of the border in frame pixels, in the order AprilTag reports them.
   double corners[4][2];
 };
 
