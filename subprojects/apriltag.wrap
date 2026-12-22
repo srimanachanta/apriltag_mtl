@@ -1,0 +1,6 @@
+[wrap-git]
+url = https://github.com/AprilRobotics/apriltag.git
+revision = 8948f956fe271014948eeb87f7f9bbc25646fd0a
+depth = 1
+patch_directory = apriltag
+
